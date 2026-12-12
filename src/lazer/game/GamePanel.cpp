@@ -734,9 +734,9 @@ void GamePanel::UpdateLatency() {
         } else {
             JoypadData *data = JoypadGetPadData(player);
             if (data) {
-                bool pressed = ((1 << pad_button.Int()) & data->mButtons) != 0;
-                // i got no idea what happens in the rest of this if statement
-                justPressed = pressed && !wasPressed;
+                isWhite = ((1 << pad_button.Int()) & data->mButtons) != 0;
+                justPressed = isWhite && !wasPressed;
+                wasPressed = isWhite;
             }
         }
         gGamePanelCallback.mWhite = isWhite;
@@ -752,7 +752,7 @@ void GamePanel::UpdateLatency() {
         int idx = frame;
         frame = 1 - frame;
         frames[idx] = TheRnd.DrawMs();
-        mLatency->SetShowing(false);
+        mLatency->SetShowing(true);
         mLatency->Clear();
         *mLatency << MakeString(
             "Joy %d Beat %.3f\nms %.2f last %.2f",
