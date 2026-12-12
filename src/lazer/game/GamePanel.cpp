@@ -612,17 +612,18 @@ DataNode GamePanel::OnMsg(const EndGameMsg &msg) {
         switch (mResult) {
         case kWonFinale: {
             Export(Message("game_won_finale"), true);
+            break;
         }
         case kWon: {
             Export(Message("game_won"), true);
         }
         case kQuit: {
-            Export(Message("game_over"), true);
             break;
         }
         default:
             MILO_NOTIFY("bad game over state");
         }
+        Export(Message("game_over"), true);
     }
     return 1;
 }
