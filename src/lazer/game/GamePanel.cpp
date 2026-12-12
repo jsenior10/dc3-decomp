@@ -418,7 +418,8 @@ void GamePanel::SetGameOver(bool b1) {
 }
 
 void GamePanel::ReloadData() {
-    ObjectDir *hudPanel = DataVariable("hud_panel").Obj<ObjectDir>();
+    DataNode &hudVar = DataVariable("hud_panel");
+    ObjectDir *hudPanel = hudVar.Obj<ObjectDir>();
     DataMacroWarning(false);
     DataArray *fileData = DataReadFile(SystemConfig()->File(), true);
     DataArray *objectsConfig = fileData->FindArray("objects");
